@@ -1,0 +1,4 @@
+# heavy build artifacts / source trees - not committed
+manifest/
+out/
+*.img
