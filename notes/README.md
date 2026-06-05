@@ -22,6 +22,20 @@ Source build via TWRP minimal manifest (omni/twrp). Device tree hand-written
 - out/                  build output (gitignored)
 - scripts/              helper scripts
 
+## CRITICAL: legacy QCDT device tree
+This aboot (2015-era MSM8909) loads the DTB from a **QCDT blob appended after the
+ramdisk**, referenced by the legacy `dt_size` header field (offset 0x28). The
+stock recovery has a 157696-byte "QCDT" v3 blob (4 entries) there; the zImage
+itself contains NO embedded/appended FDT. TWRP 12.1's mkbootimg only supports the
+modern `--dtb` (header v2) form this old aboot can't parse.
+
+**Symptom if missing:** freezes at the aboot logo (kernel has no device tree).
+
+**Fix:** `scripts/build.sh` runs `mka recoveryimage` then `repack_with_qcdt.py`,
+which appends `device/zte/P809A23/prebuilt/recovery_dtb.img` (the extracted stock
+QCDT) and recomputes the boot id (validated byte-identical against stock).
+Flash the QCDT'd output: **P809A23-twrp-3.7.1_12-qcdt.img** (NOT the raw mka one).
+
 ## Open tunables (verify on first boot)
 - TARGET_RECOVERY_PIXEL_FORMAT (RGBX_8888 vs RGB_565 — splash is 16bpp)
 - TW_BRIGHTNESS_PATH (guessed lcd-backlight; confirm on device)
