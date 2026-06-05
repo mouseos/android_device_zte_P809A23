@@ -9,6 +9,11 @@ DEVICE_PATH := device/zte/P809A23
 TARGET_BOARD_PLATFORM := msm8909
 TARGET_BOARD_PLATFORM_GPU := qcom-adreno304
 
+# Non-treble device (Android 5.1.1, no separate vendor partition):
+# keep vendor under /system so root/vendor -> /system/vendor symlink resolves
+# and HAL vintf/selinux files don't collide with the symlink in the ramdisk.
+TARGET_COPY_OUT_VENDOR := system/vendor
+
 # Architecture
 TARGET_ARCH := arm
 TARGET_ARCH_VARIANT := armv7-a-neon

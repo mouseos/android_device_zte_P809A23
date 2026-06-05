@@ -5,6 +5,11 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/base.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/languages_default.mk)
 $(call inherit-product-if-exists, vendor/twrp/config/common.mk)
 
+# Legacy non-treble device (Android 5.1.1 predates Treble): merge vendor
+# vintf/sepolicy into /system so no real /vendor is created in the recovery
+# ramdisk (avoids the vendor-symlink-vs-dir packaging conflict).
+PRODUCT_FULL_TREBLE_OVERRIDE := false
+
 # Device identifiers
 PRODUCT_DEVICE := P809A23
 PRODUCT_NAME := twrp_P809A23
