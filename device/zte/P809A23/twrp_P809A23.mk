@@ -1,7 +1,8 @@
 # Product makefile for ZTE ZTF32 (P809A23) TWRP build
 
-# Inherit from minimal TWRP config
-$(call inherit-product, $(SRC_TARGET_DIR)/product/embedded.mk)
+# Inherit AOSP base then TWRP common config
+$(call inherit-product, $(SRC_TARGET_DIR)/product/base.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/languages_default.mk)
 $(call inherit-product-if-exists, vendor/twrp/config/common.mk)
 
 # Device identifiers
