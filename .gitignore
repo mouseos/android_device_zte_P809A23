@@ -2,3 +2,5 @@
 manifest/
 out/
 *.img
+# ...but keep small device-tree prebuilts (dtb) under version control
+!device/zte/P809A23/prebuilt/recovery_dtb.img
