@@ -1,0 +1,32 @@
+diff --git a/core/combo/HOST_linux-x86.mk b/core/combo/HOST_linux-x86.mk
+index 3ca7443..758b16b 100644
+--- a/core/combo/HOST_linux-x86.mk
++++ b/core/combo/HOST_linux-x86.mk
+@@ -50,6 +50,11 @@ $(combo_2nd_arch_prefix)HOST_GLOBAL_CFLAGS += -U_FORTIFY_SOURCE -D_FORTIFY_SOURC
+ # See bug 12708004.
+ $(combo_2nd_arch_prefix)HOST_GLOBAL_CFLAGS += -D__STDC_FORMAT_MACROS -D__STDC_CONSTANT_MACROS
+ 
++# Building this old AOSP host code with a modern system GCC (>=10 defaults to
++# -fno-common). Restore -fcommon so tentative global defs in headers don't cause
++# multiple-definition link errors. Host-only; device binaries use the bundled ARM gcc.
++$(combo_2nd_arch_prefix)HOST_GLOBAL_CFLAGS += -fcommon
++
+ $(combo_2nd_arch_prefix)HOST_NO_UNDEFINED_LDFLAGS := -Wl,--no-undefined
+ 
+ 
+diff --git a/core/combo/TARGET_linux-arm.mk b/core/combo/TARGET_linux-arm.mk
+index 8415809..dbc06ff 100644
+--- a/core/combo/TARGET_linux-arm.mk
++++ b/core/combo/TARGET_linux-arm.mk
+@@ -150,6 +150,11 @@ $(combo_2nd_arch_prefix)TARGET_GLOBAL_CFLAGS += -mthumb-interwork
+ 
+ $(combo_2nd_arch_prefix)TARGET_GLOBAL_CPPFLAGS += -fvisibility-inlines-hidden
+ 
++# TWRP 3.7 recovery sources use C++11+ (nullptr, etc.) but the AOSP 5.1 default
++# C++ standard is pre-C++11. Raise the target default so the modern recovery
++# code compiles with the 5.1 toolchain (clang 3.5 / gcc 4.8).
++$(combo_2nd_arch_prefix)TARGET_GLOBAL_CPPFLAGS += -std=gnu++1y
++
+ # More flags/options can be added here
+ $(combo_2nd_arch_prefix)TARGET_RELEASE_CFLAGS := \
+ 			-DNDEBUG \

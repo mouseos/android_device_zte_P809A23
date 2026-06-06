@@ -1,5 +1,5 @@
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/twrp_P809A23.mk
+    $(LOCAL_DIR)/omni_P809A23.mk
 
 COMMON_LUNCH_CHOICES := \
-    twrp_P809A23-eng
+    omni_P809A23-eng
